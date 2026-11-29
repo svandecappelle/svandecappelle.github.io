@@ -113,16 +113,6 @@
   .md a {
     @apply text-accent underline-offset-2 hover:underline;
   }
-
-  /* Code blocks rendered by Nuxt Content (shiki) */
-  .code-body pre {
-    @apply overflow-x-auto p-5 font-mono text-[0.8rem] leading-relaxed;
-    background: transparent !important;
-  }
-  .code-body h1,
-  .code-body h2 {
-    @apply hidden;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

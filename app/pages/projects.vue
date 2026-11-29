@@ -32,6 +32,12 @@ useSeoMeta({
       </p>
     </header>
 
+    <ContributionHeatmap
+      class="mb-10"
+      :calendar="github.calendar"
+      :user="site.githubUser"
+    />
+
     <div class="grid gap-10 lg:grid-cols-[1fr_20rem]">
       <ul class="grid gap-4 sm:grid-cols-2">
         <li v-for="project in projects" :key="project.path">

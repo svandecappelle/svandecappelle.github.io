@@ -16,7 +16,15 @@ export interface GithubSnapshot {
   fetchedAt: string | null
   activity: RepoActivity[]
   repos: RepoInfo[]
+  calendar: ContributionCalendar
 }
+
+const empty = (): GithubSnapshot => ({
+  fetchedAt: null,
+  activity: [],
+  repos: [],
+  calendar: { total: 0, days: [] },
+})
 
 interface GhEvent {
   type: string
@@ -76,7 +84,7 @@ export async function useGithubSnapshot() {
       }
       const api = 'https://api.github.com'
       try {
-        const [events, repos] = await Promise.all([
+        const [events, repos, calendarHtml] = await Promise.all([
           $fetch<GhEvent[]>(
             `${api}/users/${site.githubUser}/events/public?per_page=100`,
             { headers },
@@ -85,7 +93,16 @@ export async function useGithubSnapshot() {
             `${api}/users/${site.githubUser}/repos?type=owner&per_page=100`,
             { headers },
           ),
+          // Contribution calendar: public HTML page, not part of the REST API
+          $fetch<string>(
+            `https://github.com/users/${site.githubUser}/contributions`,
+            { responseType: 'text' },
+          ),
         ])
+        const calendar = parseContributions(calendarHtml)
+        if (!calendar.days.length) {
+          throw new Error('contribution calendar: no days found in the page')
+        }
         return {
           fetchedAt: new Date().toISOString(),
           activity: summarize(events),
@@ -94,15 +111,16 @@ export async function useGithubSnapshot() {
             stars: r.stargazers_count,
             language: r.language,
           })),
+          calendar,
         }
       } catch (error) {
         // In strict mode (deploy workflow) let the error surface: see below.
         if (config.githubStrict) throw error
         console.warn('[github] snapshot unavailable:', String(error))
-        return { fetchedAt: null, activity: [], repos: [] }
+        return empty()
       }
     },
-    { default: () => ({ fetchedAt: null, activity: [], repos: [] }) },
+    { default: empty },
   )
 
   // useAsyncData stores handler errors instead of throwing them. Re-throw so

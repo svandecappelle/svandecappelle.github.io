@@ -6,25 +6,24 @@ const { data } = await useAsyncData('home', async () => {
     queryCollection('profile').order('index', 'ASC').all(),
     queryCollection('cv').order('index', 'ASC').all(),
   ])
-  return { profile, cv }
+  // Stored in the payload so durations computed "until now" are the same
+  // during prerender and hydration (the daily rebuild keeps them current).
+  return { profile, cv, builtAt: new Date().toISOString() }
 })
 
-// The intro (index 0) becomes the hero; every other block is a section,
-// ordered by the `index` frontmatter shared by md and yml files.
+// The intro (index 0) becomes the hero; the yml blocks become sections,
+// ordered by their `index`.
 const intro = computed(() => data.value?.profile.find((p) => p.index === 0))
 
-const sections = computed(() => {
-  if (!data.value) return []
-  const md = data.value.profile
-    .filter((p) => p.index !== 0)
-    .map((doc) => ({ kind: 'code' as const, index: doc.index, doc }))
-  const yml = data.value.cv.map((block) => ({
-    kind: block.type,
-    index: block.index,
-    block,
-  }))
-  return [...md, ...yml].sort((a, b) => a.index - b.index)
-})
+const sections = computed(() => data.value?.cv ?? [])
+
+// Jobs with dates and a stack feed the years-per-technology chart
+const jobs = computed(() =>
+  sections.value
+    .filter((s) => s.type === 'timeline')
+    .flatMap((s) => s.items)
+    .filter((item) => item.start),
+)
 
 useSeoMeta({
   title: 'Profil',
@@ -82,34 +81,21 @@ useSeoMeta({
       class="pb-24"
       :aria-labelledby="`section-${section.index}`"
     >
-      <template v-if="section.kind === 'code'">
-        <SectionHeading
-          :id="`section-${section.index}`"
-          :number="i + 1"
-          :title="section.doc.title"
-        />
-        <p v-if="section.doc.description" class="-mt-4 mb-6 text-muted">
-          {{ section.doc.description }}
-        </p>
-        <CodeWindow :filename="section.doc.filename">
-          <ContentRenderer :value="section.doc" />
-        </CodeWindow>
-      </template>
-
-      <template v-else>
-        <SectionHeading
-          :id="`section-${section.index}`"
-          :number="i + 1"
-          :title="section.block.title"
-        />
-        <SkillChips
-          v-if="section.kind === 'items'"
-          :items="section.block.items"
-        />
-        <div v-else class="card p-6 sm:p-8">
-          <TimelineList :items="section.block.items" />
-        </div>
-      </template>
+      <SectionHeading
+        :id="`section-${section.index}`"
+        :number="i + 1"
+        :title="section.title"
+      />
+      <SkillChips v-if="section.type === 'items'" :items="section.items" />
+      <StackBars
+        v-else-if="section.type === 'stack'"
+        :jobs="jobs"
+        :technologies="section.technologies"
+        :now="data!.builtAt"
+      />
+      <div v-else class="card p-6 sm:p-8">
+        <TimelineList :items="section.items" :now="data!.builtAt" />
+      </div>
     </section>
   </div>
 </template>

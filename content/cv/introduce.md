@@ -1,8 +1,8 @@
 ---
-title: Ingénieur en développement sénior OPS / Fullstack
+title: IT Director chez OVH
 index: 0
 ---
 
-Développeur web en architecture container microservice.
+Développeur, puis IT Technical Leader, aujourd'hui IT Director chez OVH.
 
-Architecte logiciel backend & frontend.
+Architecture container et microservices, backend & frontend.

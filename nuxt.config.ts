@@ -24,7 +24,7 @@ export default defineNuxtConfig({
         {
           name: 'description',
           content:
-            'Steeve Vandecappelle — Ingénieur en développement sénior OPS / Fullstack.',
+            'Steeve Vandecappelle — IT Director chez OVH, ancien développeur fullstack / OPS.',
         },
         { name: 'color-scheme', content: 'dark light' },
       ],
@@ -48,14 +48,6 @@ export default defineNuxtConfig({
   },
 
   content: {
-    build: {
-      markdown: {
-        highlight: {
-          theme: 'github-dark-default',
-          langs: ['python', 'bash', 'ts', 'js', 'yaml'],
-        },
-      },
-    },
     experimental: {
       // Node >= 22.5 ships node:sqlite, no native addon to compile.
       sqliteConnector: 'native',

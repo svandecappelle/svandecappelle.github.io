@@ -1,0 +1,16 @@
+title: Expérience par technologie
+type: stack
+index: 2
+# Technologies shown as bars. Years are computed from the start/end dates of
+# every job in jobs.yml whose `stack` lists the technology.
+technologies:
+  - Python
+  - JavaScript
+  - TypeScript
+  - Java
+  - Go
+  - Perl
+  - Scala
+  - Docker
+  - Kubernetes
+  - Git

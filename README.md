@@ -27,15 +27,17 @@ without regenerating it.
 
 All text lives in [`content/`](content):
 
-| File                            | What it drives                                        |
-| ------------------------------- | ----------------------------------------------------- |
-| `cv/introduce.md`               | Home page hero (`title` = role, body = tagline)       |
-| `cv/tags.yml`                   | Keyword chips (`icon` = Font Awesome brand icon name) |
-| `cv/habilities.md`              | Code-window section                                   |
-| `cv/jobs.yml`, `cv/studies.yml` | Timelines (`content` is markdown)                     |
-| `projects/*.md`                 | Project cards (`url`, `tags`, `index` for ordering)   |
+| File                            | What it drives                                                                       |
+| ------------------------------- | ------------------------------------------------------------------------------------ |
+| `cv/introduce.md`               | Home page hero (`title` = role, body = tagline)                                      |
+| `cv/tags.yml`                   | Keyword chips (`icon` = Font Awesome brand icon name)                                |
+| `cv/stack.yml`                  | Years-per-technology chart (`technologies` to show)                                  |
+| `cv/jobs.yml`, `cv/studies.yml` | Timelines (`content` is markdown; jobs also have `company`, `start`, `end`, `stack`) |
+| `projects/*.md`                 | Project cards (`url`, `tags`, `index` for ordering)                                  |
 
-Home sections are ordered by their `index` frontmatter. A new brand icon in
+Home sections are ordered by their `index` frontmatter. Years per technology
+are computed from each job's `start` / `end` (`YYYY-MM`, no `end` = current
+job) and `stack`, at build time. A new brand icon in
 `tags.yml` must also be registered in `app/plugins/fontawesome.ts`.
 
 ### Finding projects to showcase
@@ -66,10 +68,14 @@ Pull requests run lint + a full generate in `ci.yml`.
 
 ### GitHub activity snapshot
 
-The "Activité GitHub" panel and the star counts on project cards are fetched
-from the GitHub API **at build time** (`app/composables/useGithubSnapshot.ts`)
+The contribution heatmap, the "Activité GitHub" panel and the star counts on
+project cards are fetched from GitHub **at build time** (`app/composables/useGithubSnapshot.ts`)
 and embedded in the generated pages, so visitors never hit the API rate limit.
 The daily scheduled deploy keeps the snapshot fresh; the panel shows its date.
+The heatmap is parsed from the public page
+`https://github.com/users/<login>/contributions` (the REST API has no
+contribution calendar), so a change in that page's markup would make strict
+builds fail rather than publish an empty heatmap.
 
 Build-time environment variables:
 
