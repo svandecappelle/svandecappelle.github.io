@@ -1,11 +1,8 @@
 ---
-title: Introduce
-type: text
+title: Ingénieur en développement sénior OPS / Fullstack
 index: 0
 ---
 
-# Ingénieur en développement sénior OPS / Fullstack
+Développeur web en architecture container microservice.
 
-Developpeur Web en architecture container microservice
-
-Architecte logiciel backend & frontend
+Architecte logiciel backend & frontend.

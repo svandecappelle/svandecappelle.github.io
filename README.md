@@ -1,68 +1,82 @@
-# website
+# svandecappelle.github.io
 
-## Build Setup
+Personal website and CV of Steeve Vandecappelle, published at
+<https://svandecappelle.github.io>.
+
+Built with [Nuxt 4](https://nuxt.com), [Nuxt Content](https://content.nuxt.com)
+and [Tailwind CSS 4](https://tailwindcss.com), generated as a fully static site.
+
+## Requirements
+
+Node.js **24 LTS** (see `.nvmrc`; Nuxt 4 requires `^22.22.3 || >=24.15.0`).
+
+## Commands
 
 ```bash
-# install dependencies
-$ npm install
-
-# serve with hot reload at localhost:3000
-$ npm run dev
-
-# build for production and launch server
-$ npm run build
-$ npm run start
-
-# generate static project
-$ npm run generate
+npm install        # install dependencies
+npm run dev        # dev server with hot reload on http://localhost:3000
+npm run preview    # build the static site and serve it exactly as GitHub Pages will
+npm run lint       # prettier check (lintfix to format)
 ```
 
-For detailed explanation on how things work, check out the [documentation](https://nuxtjs.org).
+`npm run preview` runs `nuxt generate` and serves `.output/public` on
+<http://localhost:3000>. Use `npm run preview:serve` to serve an existing build
+without regenerating it.
 
-## Special Directories
+## Editing content
 
-You can create the following extra directories, some of which have special behaviors. Only `pages` is required; you can delete them if you don't want to use their functionality.
+All text lives in [`content/`](content):
 
-### `assets`
+| File                            | What it drives                                        |
+| ------------------------------- | ----------------------------------------------------- |
+| `cv/introduce.md`               | Home page hero (`title` = role, body = tagline)       |
+| `cv/tags.yml`                   | Keyword chips (`icon` = Font Awesome brand icon name) |
+| `cv/habilities.md`              | Code-window section                                   |
+| `cv/jobs.yml`, `cv/studies.yml` | Timelines (`content` is markdown)                     |
+| `projects/*.md`                 | Project cards (`url`, `tags`, `index` for ordering)   |
 
-The assets directory contains your uncompiled assets such as Stylus or Sass files, images, or fonts.
+Home sections are ordered by their `index` frontmatter. A new brand icon in
+`tags.yml` must also be registered in `app/plugins/fontawesome.ts`.
 
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/assets).
+### Finding projects to showcase
 
-### `components`
+```bash
+npm run projects:recent                 # repos pushed in the last 180 days
+npm run projects:recent -- --days 30    # custom window
+npm run projects:recent -- --write      # create content/projects/<repo>.md stubs
+```
 
-The components directory contains your Vue.js components. Components make up the different parts of your page and can be reused and imported into your pages, layouts and even other components.
+Lists your GitHub repositories with recent pushes (forks and archived repos are
+skipped unless `--forks` / `--archived`) and shows which ones already have a
+card on the site. `--write` creates a stub for each missing one (title, URL,
+language/topics as tags, GitHub description) without overwriting existing files.
+`--json` prints machine-readable output. Set `GITHUB_TOKEN` to lift the
+unauthenticated limit of 60 API requests per hour.
 
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/components).
+## Deployment
 
-### `layouts`
+`.github/workflows/deploy-ghpages.yml` generates the site and publishes
+`.output/public` to the `gh-pages` branch, which GitHub Pages serves. It runs:
 
-Layouts are a great help when you want to change the look and feel of your Nuxt app, whether you want to include a sidebar or have distinct layouts for mobile and desktop.
+- on every push to `master`,
+- **every day at 05:17 UTC**, to refresh the GitHub data baked into the pages,
+- on demand (_Actions → deploy-ghpages → Run workflow_).
 
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/layouts).
+Pull requests run lint + a full generate in `ci.yml`.
 
-### `pages`
+### GitHub activity snapshot
 
-This directory contains your application views and routes. Nuxt will read all the `*.vue` files inside this directory and setup Vue Router automatically.
+The "Activité GitHub" panel and the star counts on project cards are fetched
+from the GitHub API **at build time** (`app/composables/useGithubSnapshot.ts`)
+and embedded in the generated pages, so visitors never hit the API rate limit.
+The daily scheduled deploy keeps the snapshot fresh; the panel shows its date.
 
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/get-started/routing).
+Build-time environment variables:
 
-### `plugins`
+| Variable             | Effect                                                                                                                                                                |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NUXT_GITHUB_TOKEN`  | Authenticated API calls (the workflow passes `GITHUB_TOKEN`)                                                                                                          |
+| `NUXT_GITHUB_STRICT` | `true` fails the build if GitHub is unreachable, so the deploy is skipped and the previous snapshot stays online. Without it, the build succeeds with an empty panel. |
 
-The plugins directory contains JavaScript plugins that you want to run before instantiating the root Vue.js Application. This is the place to add Vue plugins and to inject functions or constants. Every time you need to use `Vue.use()`, you should create a file in `plugins/` and add its path to plugins in `nuxt.config.js`.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/plugins).
-
-### `static`
-
-This directory contains your static files. Each file inside this directory is mapped to `/`.
-
-Example: `/static/robots.txt` is mapped as `/robots.txt`.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/static).
-
-### `store`
-
-This directory contains your Vuex store files. Creating a file in this directory automatically activates Vuex.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/store).
+GitHub disables scheduled workflows after 60 days without activity in the
+repository; re-enable it from the Actions tab if that happens.

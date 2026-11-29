@@ -1,10 +1,9 @@
 ---
-type: text
-title: habilities
+title: Expériences en code
+description: Langages, frameworks et outils utilisés au fil des postes.
+filename: experience.py
 index: 2
 ---
-
-# Habilities
 
 ```python
 from flask import jsonify, Flask

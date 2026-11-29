@@ -1,8 +1,8 @@
 ---
 title: Gitcontribution
-type: text
 index: 2
-url: https://github.com/svandecappelle/gitcontribution
+url: https://github.com/svandecappelle/gitcontrib
+tags: [Go, CLI]
 ---
 
 A command-line tool for displaying a representation of git history. Written in golang
