@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{C as e,E as t,U as n,k as r,n as i,z as a}from"#entry";import{i as o,n as s,t as c}from"./DLPnw4xA.js";var l={},u={class:`relative flex min-h-dvh flex-col overflow-x-clip`},d={class:`relative flex-1`};function f(i,l){return a(),t(`div`,u,[r(o),r(s),e(`main`,d,[n(i.$slots,`default`)]),r(c)])}var p=i(l,[[`render`,f]]);export{p as default};
