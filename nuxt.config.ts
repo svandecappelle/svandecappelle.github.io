@@ -29,6 +29,7 @@ export default defineNuxtConfig({
         { name: 'color-scheme', content: 'dark light' },
       ],
       link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
+      // The saved light/dark choice is applied by server/plugins/theme.ts
     },
   },
 
