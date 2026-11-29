@@ -1,0 +1,8 @@
+# Keep LF line endings in the working copy on every OS (Prettier expects LF,
+# and Windows checkouts with core.autocrlf would otherwise convert to CRLF).
+* text=auto eol=lf
+
+# Binary assets
+*.ico binary
+*.png binary
+*.jpg binary

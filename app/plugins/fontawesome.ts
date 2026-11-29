@@ -18,7 +18,9 @@ import {
   faCodeBranch,
   faCodeCommit,
   faCodePullRequest,
+  faMoon,
   faStar,
+  faSun,
 } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import '@fortawesome/fontawesome-svg-core/styles.css'
@@ -44,7 +46,9 @@ library.add(
   faCodeBranch,
   faCodeCommit,
   faCodePullRequest,
+  faMoon,
   faStar,
+  faSun,
 )
 
 export default defineNuxtPlugin((nuxtApp) => {

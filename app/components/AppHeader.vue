@@ -35,6 +35,7 @@ const links = [
         >
           {{ link.label }}
         </NuxtLink>
+        <ThemeToggle class="ml-1" />
         <a
           :href="site.githubUrl"
           target="_blank"

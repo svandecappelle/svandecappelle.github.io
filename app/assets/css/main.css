@@ -1,7 +1,8 @@
 @import 'tailwindcss';
 
 /* ------------------------------------------------------------------ */
-/* Design tokens — dark by default, light follows the OS preference.   */
+/* Design tokens — dark by default; light when the visitor picks it     */
+/* with the header toggle (<html data-theme="light">, see ThemeToggle). */
 /* Accent palette is taken from the former background gradient:        */
 /* deep indigo → magenta → warm coral.                                  */
 /* ------------------------------------------------------------------ */
@@ -20,21 +21,28 @@
   color-scheme: dark;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #faf9f7;
-    --surface: #ffffff;
-    --surface-2: #f2f0ec;
-    --line: rgb(20 14 40 / 0.09);
-    --line-strong: rgb(20 14 40 / 0.18);
-    --fg: #17151f;
-    --muted: #5d596b;
-    --accent: #c2410c;
-    --accent-2: #b0246a;
-    --accent-3: #4338ca;
-    --glow-opacity: 0.22;
-    color-scheme: light;
-  }
+:root[data-theme='light'] {
+  --bg: #faf9f7;
+  --surface: #ffffff;
+  --surface-2: #f2f0ec;
+  --line: rgb(20 14 40 / 0.09);
+  --line-strong: rgb(20 14 40 / 0.18);
+  --fg: #17151f;
+  --muted: #5d596b;
+  --accent: #c2410c;
+  --accent-2: #b0246a;
+  --accent-3: #4338ca;
+  --glow-opacity: 0.22;
+  color-scheme: light;
+}
+
+/* Smooth colour change when toggling (not on first paint) */
+:root.theme-transition,
+:root.theme-transition * {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease !important;
 }
 
 @theme inline {
