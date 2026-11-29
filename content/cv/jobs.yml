@@ -1,20 +1,79 @@
-title: Jobs
+title: Expérience professionnelle
 type: timeline
 index: 3
 items:
-  - title: OVH - Developpeur
+  - title: OVH
     date: 'Novembre 2017 - time.now()'
-    content: |
-      #### OPS
-         - Maintien de la solution de commande, de suivi des services et de gestion des catalogues produits OVH
-      #### UX
-         - Création des applications interne de gestion des catalogues et des services
-         - Automatisation des taches de l'UX
-         - Automatisation des déploiement preproduction / production
-         - Définition des process de developpement des applications
-         - Création de connecteurs d'APIs
+    company: OVH
+    start: '2017-11'
+    # Role changes inside the company, most recent first. Each role runs
+    # until the next one starts; the first one listed is the current role.
+    roles:
+      - title: IT Director
+        start: '2025-11'
+        content: |
+          #### Management
+             - Gestion d'une équipe de développement
+          #### OPS
+             - Aide au suivi technique et développements des nouvelles solutions de :
+               - suivi des services clients
+               - suivi des consommations des services clients
+               - définition technique des catalogues produit
+      - title: IT Technical Leader
+        start: '2023-04'
+        content: |
+          #### OPS
+             - Maintien de la solution de commande, de suivi des services et de gestion des catalogues produits OVH
+             - Design et réécriture du système legacy de création d'offres techniques et de suivi des services clients
+          #### UX
+             - Maintien des applications internes de gestion des catalogues et des services
+      - title: Développeur
+        start: '2017-11'
+        content: |
+          #### OPS
+             - Maintien de la solution de commande, de suivi des services et de gestion des catalogues produits OVH
+          #### UX
+             - Création des applications interne de gestion des catalogues et des services
+             - Automatisation des taches de l'UX
+             - Automatisation des déploiement preproduction / production
+             - Définition des process de developpement des applications
+             - Création de connecteurs d'APIs
+    stack:
+      - Python
+      - Go
+      - Perl
+      - TypeScript
+      - JavaScript
+      - Flask
+      - SQLAlchemy
+      - AngularJS
+      - Angular
+      - NestJS
+      - Nuxt
+      - Git
+      - Docker
+      - Kubernetes
+      - Temporal
+      - Terraform
   - title: Opti-Mix - Developpeur
     date: 'Août 2014 - Novembre 2017'
+    company: Opti-Mix
+    start: '2014-08'
+    end: '2017-11'
+    stack:
+      - Java
+      - Python
+      - JavaScript
+      - Scala
+      - TypeScript
+      - GWT
+      - Express
+      - Angular
+      - Git
+      - Tomcat
+      - Docker
+      - Proxmox
+      - GitLab
     content: |
       #### Ingénieur en développement Java/J2EE GWT - Nodejs - Python
         -  Création d'une application de liaison entre produit d'enseigne différentes (Java/GWT - Oracle)
@@ -24,6 +83,24 @@ items:
         -  Création et maintien d'un framework de developpement pour les applications GWT
   - title: Vekia - Developpeur
     date: 'Juillet 2009 - Août 2014'
+    company: Vekia
+    start: '2009-07'
+    end: '2014-08'
+    stack:
+      - Java
+      - Python
+      - JavaScript
+      - GWT
+      - Django
+      - jQuery
+      - Express
+      - Hibernate
+      - SVN
+      - Jenkins
+      - Sonar
+      - KVM
+      - Proxmox
+      - JBoss
     content: |
       #### Ingénieur en developpement Java/J2EE GWT
         -  Progiciel de gestion d'affluence de stock en flux poussé (Provisia)

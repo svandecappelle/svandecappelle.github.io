@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/* Design tokens — dark by default, light follows the OS preference.   */
+/* Accent palette is taken from the former background gradient:        */
+/* deep indigo → magenta → warm coral.                                  */
+/* ------------------------------------------------------------------ */
+:root {
+  --bg: #0b0a12;
+  --surface: #13121c;
+  --surface-2: #1b1a27;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.16);
+  --fg: #ececf1;
+  --muted: #9b98ab;
+  --accent: #f4936a;
+  --accent-2: #d9468f;
+  --accent-3: #5b5bd6;
+  --glow-opacity: 0.55;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #faf9f7;
+    --surface: #ffffff;
+    --surface-2: #f2f0ec;
+    --line: rgb(20 14 40 / 0.09);
+    --line-strong: rgb(20 14 40 / 0.18);
+    --fg: #17151f;
+    --muted: #5d596b;
+    --accent: #c2410c;
+    --accent-2: #b0246a;
+    --accent-3: #4338ca;
+    --glow-opacity: 0.22;
+    color-scheme: light;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .text-gradient {
+    background: linear-gradient(
+      100deg,
+      var(--accent-3),
+      var(--accent-2) 45%,
+      var(--accent)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-surface/70 backdrop-blur-sm;
+  }
+
+  /* Markdown rendered from yml timeline entries */
+  .md {
+    @apply text-[0.95rem] leading-relaxed text-muted;
+  }
+  .md h4 {
+    @apply mt-4 mb-1.5 text-sm font-semibold tracking-wide text-fg first:mt-0;
+  }
+  .md ul {
+    @apply space-y-1;
+  }
+  .md li {
+    @apply relative pl-4;
+  }
+  .md li::before {
+    content: '';
+    @apply absolute top-[0.65em] left-0 size-1.5 rounded-full bg-accent/70;
+  }
+  .md p + p {
+    @apply mt-2;
+  }
+  .md a {
+    @apply text-accent underline-offset-2 hover:underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

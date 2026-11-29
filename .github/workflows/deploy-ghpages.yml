@@ -1,32 +1,53 @@
 name: deploy-ghpages
 
+# Build the static site and publish it to the gh-pages branch:
+#  - every time something lands on master,
+#  - every day, to refresh the GitHub activity / stars snapshot baked into the pages,
+#  - on demand from the Actions tab.
 on:
   push:
     branches:
-      - main
       - master
+  schedule:
+    # 05:17 UTC daily (off the hour: GitHub delays jobs queued at :00)
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-ghpages
+  cancel-in-progress: true
+
 jobs:
-  build_vue:
+  deploy:
     runs-on: ubuntu-latest
-
-    strategy:
-      matrix:
-        os: [ubuntu-latest]
-        node: [14]
-
-    name: Build Vue
     steps:
-      - uses: actions/checkout@v2
+      - name: Checkout 🛎
+        uses: actions/checkout@v6
 
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v2.1.5
+      - name: Setup node env 🏗
+        uses: actions/setup-node@v6
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version-file: .nvmrc
+          cache: npm
 
-      - id: Build-Vue
-        uses: ashkantaravati/NuxtToGithubPages@v1.0
+      - name: Install dependencies 👨🏻‍💻
+        run: npm ci --no-audit --no-fund
+
+      - name: Generate static site 🏭
+        run: npm run generate
+        env:
+          # Authenticated calls: 1,000 req/h instead of 60 per shared runner IP
+          NUXT_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Fail instead of publishing an empty activity panel
+          NUXT_GITHUB_STRICT: 'true'
+
+      - name: Publish to gh-pages 🚀
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          username: 'svandecappelle'
-          reponame: 'svandecappelle.github.io'
-          node-version: ${{ matrix.node-version }}
-          token: ${{ secrets.GITHUB_TOKEN }} # Leave this line unchanged
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: .output/public
+          commit_message: ${{ github.event_name == 'push' && format('deploy {0}', github.sha) || format('deploy ({0}) — refresh GitHub activity', github.event_name) }}

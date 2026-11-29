@@ -1,4 +1,4 @@
-title: Jobs
+title: Formation
 type: timeline
 index: 4
 items:
@@ -6,9 +6,9 @@ items:
     date: 'Septembre 2009 - Juillet 2010'
     content: |
       #### Alternance - Licence Pro DA2I (Développement et Administration Internet et Intranet)
-        Développement et Administration C / Java / Perl
-        Administration Système et reseaux
-        Administration Base de données
+        - Développement et Administration C / Java / Perl
+        - Administration Système et reseaux
+        - Administration Base de données
   - title: IUT A - Université de Lille 1
     date: 'Septembre 2007 - Juillet 2009'
     content: |
