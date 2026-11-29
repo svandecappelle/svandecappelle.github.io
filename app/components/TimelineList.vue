@@ -83,7 +83,11 @@ const now = computed(() => (props.now ? new Date(props.now) : new Date()))
       </ol>
 
       <!-- Content comes from our own yml files, rendered as markdown -->
-      <div class="md mt-4" v-html="renderMarkdown(item.content)" />
+      <div
+        v-if="item.content"
+        class="md mt-4"
+        v-html="renderMarkdown(item.content)"
+      />
       <ul
         v-if="item.stack?.length"
         class="mt-4 flex flex-wrap gap-1.5"

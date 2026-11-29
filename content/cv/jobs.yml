@@ -11,10 +11,33 @@ items:
     roles:
       - title: IT Director
         start: '2025-11'
+        content: |
+          #### Management
+             - Gestion d'une équipe de développement
+          #### OPS
+             - Aide au suivi technique et développements des nouvelles solutions de :
+               - suivi des services clients
+               - suivi des consommations des services clients
+               - définition technique des catalogues produit
       - title: IT Technical Leader
         start: '2023-04'
+        content: |
+          #### OPS
+             - Maintien de la solution de commande, de suivi des services et de gestion des catalogues produits OVH
+             - Design et réécriture du système legacy de création d'offres techniques et de suivi des services clients
+          #### UX
+             - Maintien des applications internes de gestion des catalogues et des services
       - title: Développeur
         start: '2017-11'
+        content: |
+          #### OPS
+             - Maintien de la solution de commande, de suivi des services et de gestion des catalogues produits OVH
+          #### UX
+             - Création des applications interne de gestion des catalogues et des services
+             - Automatisation des taches de l'UX
+             - Automatisation des déploiement preproduction / production
+             - Définition des process de developpement des applications
+             - Création de connecteurs d'APIs
     stack:
       - Python
       - Go
@@ -30,15 +53,8 @@ items:
       - Git
       - Docker
       - Kubernetes
-    content: |
-      #### OPS
-         - Maintien de la solution de commande, de suivi des services et de gestion des catalogues produits OVH
-      #### UX
-         - Création des applications interne de gestion des catalogues et des services
-         - Automatisation des taches de l'UX
-         - Automatisation des déploiement preproduction / production
-         - Définition des process de developpement des applications
-         - Création de connecteurs d'APIs
+      - Temporal
+      - Terraform
   - title: Opti-Mix - Developpeur
     date: 'Août 2014 - Novembre 2017'
     company: Opti-Mix
