@@ -25,6 +25,17 @@ const jobs = computed(() =>
     .filter((item) => item.start),
 )
 
+const printCv = usePrintCv()
+
+// Shown at the top of the printed CV, where the header and buttons are hidden
+const siteHost = `${site.githubUser}.github.io`
+const printedOn = computed(() =>
+  new Date(data.value?.builtAt ?? Date.now()).toLocaleDateString('fr-FR', {
+    month: 'long',
+    year: 'numeric',
+  }),
+)
+
 useSeoMeta({
   title: 'Profil',
   description: intro.value?.title,
@@ -34,8 +45,10 @@ useSeoMeta({
 <template>
   <div class="mx-auto max-w-5xl px-4 sm:px-6">
     <!-- Hero -->
-    <section class="pt-20 pb-24 sm:pt-28 sm:pb-32">
-      <p class="mb-5 font-mono text-sm text-accent">Bonjour, je suis</p>
+    <section class="print-hero pt-20 pb-24 sm:pt-28 sm:pb-32">
+      <p class="mb-5 font-mono text-sm text-accent print:hidden">
+        Bonjour, je suis
+      </p>
       <h1 class="text-5xl leading-[1.05] font-bold tracking-tight sm:text-7xl">
         <span class="text-gradient">{{ site.name }}</span>
       </h1>
@@ -51,7 +64,15 @@ useSeoMeta({
       >
         <ContentRenderer :value="intro" />
       </div>
-      <div class="mt-10 flex flex-wrap gap-3">
+      <ul class="print-contact hidden">
+        <li>
+          <FontAwesomeIcon :icon="['fab', 'github']" fixed-width />
+          github.com/{{ site.githubUser }}
+        </li>
+        <li>{{ siteHost }}</li>
+        <li>CV à jour en {{ printedOn }}</li>
+      </ul>
+      <div class="mt-10 flex flex-wrap gap-3 print:hidden">
         <NuxtLink
           to="/projects"
           class="group inline-flex items-center gap-2 rounded-xl bg-fg px-5 py-3 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5"
@@ -71,6 +92,14 @@ useSeoMeta({
           <FontAwesomeIcon :icon="['fab', 'github']" />
           {{ site.githubUser }}
         </a>
+        <button
+          type="button"
+          class="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-surface/60 px-5 py-3 text-sm font-medium transition-colors hover:border-accent"
+          @click="printCv"
+        >
+          <FontAwesomeIcon icon="file-pdf" />
+          CV en PDF
+        </button>
       </div>
     </section>
 
@@ -78,7 +107,7 @@ useSeoMeta({
     <section
       v-for="(section, i) in sections"
       :key="section.index"
-      class="pb-24"
+      class="print-section pb-24"
       :aria-labelledby="`section-${section.index}`"
     >
       <SectionHeading

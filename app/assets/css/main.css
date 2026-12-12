@@ -134,3 +134,154 @@
     transition: none !important;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Print / "Save as PDF" view of the CV                                */
+/* Light, ink-friendly and compact whatever theme is on screen: no     */
+/* header, footer, glows or buttons; contact details shown instead     */
+/* (.print-contact); sections kept from splitting awkwardly.           */
+/* ------------------------------------------------------------------ */
+@page {
+  size: A4;
+  margin: 14mm 14mm 16mm;
+}
+
+@media print {
+  :root,
+  :root[data-theme='light'] {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f3f2ef;
+    --line: rgb(20 14 40 / 0.12);
+    --line-strong: rgb(20 14 40 / 0.22);
+    --fg: #17151f;
+    --muted: #4b4858;
+    --accent: #c2410c;
+    --accent-2: #b0246a;
+    --accent-3: #4338ca;
+    color-scheme: light;
+  }
+
+  html {
+    font-size: 11.5px;
+    /* Keep the chart bars and timeline dots: they are backgrounds */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  /* Blur filters make the browser rasterise the page into the PDF */
+  *,
+  *::before,
+  *::after {
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .animate-ping {
+    display: none !important;
+  }
+
+  main > div {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  /* Hero → compact CV header */
+  .print-hero {
+    padding: 0 0 1.25rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .print-hero h1 {
+    font-size: 2.4rem;
+  }
+  .print-hero > p {
+    margin-top: 0.5rem;
+    font-size: 1.25rem;
+  }
+  .print-hero > div {
+    margin-top: 0.5rem;
+    max-width: none;
+    font-size: 1rem;
+  }
+  .text-gradient {
+    background: none;
+    color: var(--fg);
+  }
+  .print-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .print-section {
+    padding-bottom: 1.25rem;
+  }
+  .print-section h2 {
+    font-size: 1.5rem;
+  }
+  .print-section > div:first-child {
+    margin-bottom: 0.75rem;
+  }
+
+  /* Keyword chips and technology bars: denser */
+  .print-section > ul > li {
+    padding-block: 0.2rem;
+  }
+  .print-section > ul {
+    gap: 0.4rem;
+  }
+  .print-section > .card > ul:first-child > :not(:last-child) {
+    margin-bottom: 0.3rem;
+  }
+  .print-section > .card > ul:last-child:not(:first-child) {
+    margin-top: 0.75rem;
+    padding-top: 0.6rem;
+  }
+
+  /* Cards become plain blocks: the page is already the "card" */
+  .card {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    padding: 0;
+  }
+
+  /* Timeline: tighter spacing */
+  ol > li.pb-10 {
+    padding-bottom: 1.25rem;
+  }
+  .md {
+    line-height: 1.5;
+  }
+  .md ul > :not(:last-child) {
+    margin-bottom: 0.15rem;
+  }
+  .md h4 {
+    margin-top: 0.75rem;
+  }
+
+  /* Page breaks */
+  .print-keep-next,
+  h2,
+  h3,
+  .md h4 {
+    break-after: avoid;
+  }
+  .print-avoid,
+  .md li,
+  .print-section:has(> ul),
+  .print-section:has(> .card > ul.space-y-3) {
+    break-inside: avoid;
+  }
+}
