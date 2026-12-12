@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { site } = useAppConfig()
+const route = useRoute()
 
 const links = [
   { label: 'Profil', to: '/' },
@@ -9,7 +10,7 @@ const links = [
 
 <template>
   <header
-    class="sticky top-0 z-30 border-b border-line bg-bg/70 backdrop-blur-md"
+    class="sticky top-0 z-30 border-b print:hidden border-line bg-bg/70 backdrop-blur-md"
   >
     <nav
       class="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6"
@@ -35,7 +36,8 @@ const links = [
         >
           {{ link.label }}
         </NuxtLink>
-        <ThemeToggle class="ml-1" />
+        <PrintButton v-if="route.path === '/'" class="ml-1" />
+        <ThemeToggle :class="route.path === '/' ? '' : 'ml-1'" />
         <a
           :href="site.githubUrl"
           target="_blank"

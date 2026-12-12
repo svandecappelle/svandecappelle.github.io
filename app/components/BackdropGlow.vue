@@ -2,7 +2,7 @@
   <!-- Soft colour glows recreating the old indigo → magenta → coral background -->
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[42rem] overflow-hidden"
+    class="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[42rem] overflow-hidden print:hidden"
     :style="{ opacity: 'var(--glow-opacity)' }"
   >
     <div

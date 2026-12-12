@@ -3,7 +3,7 @@ defineProps<{ number?: number; title: string; id?: string }>()
 </script>
 
 <template>
-  <div class="mb-8 flex items-baseline gap-4">
+  <div class="print-keep-next mb-8 flex items-baseline gap-4">
     <span
       v-if="number !== undefined"
       class="font-mono text-sm text-accent"

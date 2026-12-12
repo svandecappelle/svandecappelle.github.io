@@ -26,7 +26,9 @@ const now = computed(() => (props.now ? new Date(props.now) : new Date()))
         class="absolute top-1.5 -left-[7px] size-3.5 rounded-full border-2 border-bg bg-gradient-to-br from-accent-2 to-accent ring-4 ring-bg"
         aria-hidden="true"
       />
-      <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
+      <div
+        class="print-keep-next flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4"
+      >
         <h3 class="text-lg font-semibold">{{ item.title }}</h3>
         <span class="font-mono text-xs text-muted">{{ item.date }}</span>
       </div>
@@ -56,7 +58,9 @@ const now = computed(() => (props.now ? new Date(props.now) : new Date()))
             />
           </span>
           <div class="min-w-0">
-            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+            <div
+              class="print-keep-next flex flex-wrap items-baseline gap-x-3 gap-y-0.5"
+            >
               <span
                 class="font-medium"
                 :class="step.current ? 'text-fg' : 'text-muted'"
@@ -68,7 +72,7 @@ const now = computed(() => (props.now ? new Date(props.now) : new Date()))
                 >poste actuel</span
               >
             </div>
-            <p class="font-mono text-xs text-muted">
+            <p class="print-keep-next font-mono text-xs text-muted">
               {{ formatMonth(step.from) }} →
               {{ step.to ? formatMonth(step.to) : "aujourd'hui" }}
               · {{ formatDurationExact(step.months) }}
@@ -90,7 +94,7 @@ const now = computed(() => (props.now ? new Date(props.now) : new Date()))
       />
       <ul
         v-if="item.stack?.length"
-        class="mt-4 flex flex-wrap gap-1.5"
+        class="print-avoid mt-4 flex flex-wrap gap-1.5"
         :aria-label="`Stack ${item.title}`"
       >
         <li
