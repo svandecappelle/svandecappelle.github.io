@@ -1,0 +1,1 @@
+import{B as e,D as t,W as n,n as r}from"#entry";var i={};function a(r,i){return e(),t(`em`,null,[n(r.$slots,`default`)])}var o=Object.assign(r(i,[[`render`,a]]),{__name:`ProseEm`});export{o as default};

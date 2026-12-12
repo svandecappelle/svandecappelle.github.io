@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{A as e,B as t,D as n,W as r,n as i,w as a}from"#entry";import{a as o,n as s,t as c}from"./CbLsOFZf.js";var l={},u={class:`relative flex min-h-dvh flex-col overflow-x-clip`},d={class:`relative flex-1`};function f(i,l){return t(),n(`div`,u,[e(o),e(s),a(`main`,d,[r(i.$slots,`default`)]),e(c)])}var p=i(l,[[`render`,f]]);export{p as default};
